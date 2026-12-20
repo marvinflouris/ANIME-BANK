@@ -41,6 +41,8 @@ brew install ani-cli yt-dlp ffmpeg
 ## 3. General Templates (Use for Any Anime)
 Replace `<text>` with your desired values (remove `--dub` if you want subbed):
 
+Store Japanese animation under `library/Anime/<Title>/<Season>/` and Chinese animation (donghua) under `library/Donghua/<Title>/<Season>/`.
+
 ### Template A: Download a Specific Episode Range
 ```bash
 ANI_CLI_DOWNLOAD_DIR="$HOME/Downloads/ANIME-BANK/library/<Anime>/<Season>" ani-cli -d --dub -q <1080p|720p> -e <start>-<end> "<anime title>"

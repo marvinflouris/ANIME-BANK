@@ -25,6 +25,10 @@ Markdown checklist for upcoming anime/season downloads. Check items as they are 
 
 - [ ] *[Anime Title]* — Season X, Episodes Y-Z, `-S N` → `library/<Anime>/Season X/`
 
+## Donghua (Add as Needed)
+
+- [ ] *[Donghua Title]* — Season X, Episodes Y-Z, `-S N` → `library/Donghua/<Donghua Title>/Season X/`
+
 ---
 
 ## Usage

@@ -2,6 +2,13 @@
 
 This file tracks completed downloads, active background jobs, verified `-S` search mappings, and the secured storage inventory for the ANIME-BANK library.
 
+## Media Buckets
+
+- **Anime** — Japanese animation
+- **Donghua** — Chinese animation
+
+Use `library/<Category>/<Title>/<Season>/` for new downloads.
+
 ---
 
 ## 📦 Secured Storage Inventory
@@ -76,6 +83,7 @@ This file tracks completed downloads, active background jobs, verified `-S` sear
 - **2026-12-18**: Season 3 Part 1 (Episodes 1-12, English Dub, `-S 4`) downloaded to `library/Attack on Titan/Season 3 Part 1/` — 12/12 MP4s. Completed successfully on attempt 1.
 - **2026-12-19**: Season 3 Part 2 Episodes 1-5 (English Dub, `-S 5`) secured; attempts to continue through Episode 10 failed after scraper timeouts. `ani-cli` was updated from 5.1.8 to 5.2.4. See the Verification Tracker and linked logs; Episodes 6-10 remain blocked.
 - **2026-12-20**: Expanded agent handoff rules to require dated records, verification status, focused commits, and GitHub pushes when configured. Added ignore rules for downloaded media and raw logs, and made `verify_anime.sh` resolve its Python helper relative to the clone. The GitHub repository lookup timed out; local Git is now initialized, but no remote/push is configured yet.
+- **2026-12-21**: Added **Donghua** to the project’s anime bucket categories. Donghua downloads belong under `library/Donghua/<Title>/<Season>/`; Japanese animation remains under `library/Anime/<Title>/<Season>/`.
 
 ---
 

@@ -31,6 +31,13 @@ ANI_CLI_DOWNLOAD_DIR="$HOME/Downloads/ANIME-BANK/library/<Anime>/<Season>" ani-c
 
 ## 3. Rules for Agents Handling Download Requests
 
+**Media Buckets:** Maintain the anime library under these primary categories:
+* **Anime** — Japanese animation
+* **Donghua** — Chinese animation
+
+When a user requests a title, identify whether it belongs in `Anime` or `Donghua` before choosing its library path:
+`library/<Category>/<Anime or Donghua Title>/<Season>/`
+
 1. **Always Check `memory.md` First:**
    Before starting any download, read `memory.md` in the ANIME-BANK root to verify what's already completed, what's in progress, and the verified `-S` search mappings. Do not re-download completed seasons/episodes.
 
