@@ -8,7 +8,7 @@ Markdown checklist for upcoming anime/season downloads. Check items as they are 
 
 - [x] **Season 2** — Episodes 1-12, `-S 3` → `library/Attack on Titan/Season 2/` *(✅ Completed 2026-12-12 — 12/12 MP4s, 5.6 GB)*
 - [x] **Season 3 Part 1** — Episodes 1-12, `-S 4` → `library/Attack on Titan/Season 3 Part 1/` *(✅ Completed 2026-12-18 — 12/12 MP4s)*
-- [x] **Season 3 Part 2** — Episodes 1-10, `-S 5` → `library/Attack on Titan/Season 3 Part 2/` *(✅ Completed 2026-12-21 — 10/10 MP4s)*
+- [ ] **Season 3 Part 2** — Episodes 6-10 need replacement → `library/Attack on Titan/Season 3 Part 2/` *(⚠️ Episodes 6-10 were removed after being reported English-subbed; awaiting a lawful English-dub source.)*
 - [ ] **Final Season Part 1** — Episodes 1-16, `-S 6` → `library/Attack on Titan/Final Season Part 1/`
 - [ ] **Final Season Part 2** — Episodes 1-12, `-S 7` → `library/Attack on Titan/Final Season Part 2/`
 - [ ] **Final Season Part 3** — Episodes 1-2 (or 1-7), `-S 8` → `library/Attack on Titan/Final Season Part 3/`

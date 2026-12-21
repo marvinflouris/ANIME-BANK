@@ -18,7 +18,7 @@ Use `library/<Category>/<Title>/<Season>/` for new downloads.
 | **Attack on Titan** | Season 1 | Dub | 25 / 25 (1-25) | 25 | ✅ Complete | library/Attack on Titan/Season 1/ |
 | **Attack on Titan** | Season 2 | Dub | 12 / 12 (1-12) | 12 | ✅ Complete | library/Attack on Titan/Season 2/ |
 | **Attack on Titan** | Season 3 Part 1 | Dub | 12 / 12 (1-12) | 12 | ✅ Complete | library/Attack on Titan/Season 3 Part 1/ |
-| **Attack on Titan** | Season 3 Part 2 | Dub | 10 / 10 (1-10) | 10 | ✅ Complete | library/Attack on Titan/Season 3 Part 2/ |
+| **Attack on Titan** | Season 3 Part 2 | Dub | 5 / 10 (1-5) | 10 | ⚠️ Partial — Episodes 6-10 removed after user reported English-subbed audio | library/Attack on Titan/Season 3 Part 2/ |
 
 ---
 
@@ -29,7 +29,7 @@ Use `library/<Category>/<Title>/<Season>/` for new downloads.
 | Attack on Titan | Season 1 | 1-25 | English Dub | `-S 1` | `library/Attack on Titan/Season 1/` |
 | Attack on Titan | Season 2 | 1-12 | English Dub | `-S 3` | `library/Attack on Titan/Season 2/` |
 | Attack on Titan | Season 3 Part 1 | 1-12 | English Dub | `-S 4` | `library/Attack on Titan/Season 3 Part 1/` |
-| Attack on Titan | Season 3 Part 2 | 1-10 | English Dub | `-S 5` | `library/Attack on Titan/Season 3 Part 2/` |
+| Attack on Titan | Season 3 Part 2 | 1-5 | English Dub (per existing records) | `-S 5` | `library/Attack on Titan/Season 3 Part 2/` |
 
 ---
 
@@ -41,12 +41,13 @@ Use `library/<Category>/<Title>/<Season>/` for new downloads.
 | Attack on Titan / Season 2 | ani-cli (provider not recorded) | 1-12 | 2026-12-12 | ✅ Verified working | Not recorded | 12 MP4s secured after retrying curl exit 28 failures. |
 | Attack on Titan / Season 3 Part 1 | ani-cli (provider not recorded) | 1-12 | 2026-12-18 | ✅ Verified working | Not recorded | 12 MP4s secured on first attempt. |
 | Attack on Titan / Season 3 Part 2 | ani-cli scraper (`hianime.fm`, then `miruro.cx`; media host not recorded) | 1-10 | 2026-12-19 | ⚠️ Partial | 5.1.8, then 5.2.4 | Episodes 1-5 secured. Episode 6 lookup timed out; three resume attempts failed on `miruro.cx/search` with curl exit 28. Direct endpoint probe returned HTTP 403. Episodes 6-10 remain pending; see `logs/download_20261219_141008.log` and `logs/download_20261219_222928.log`. |
-| Attack on Titan / Season 3 Part 2 | ani-cli (`miruro`) | 6 | 2026-12-21 | ✅ Verified working | 5.2.4 | Replaced the invalid 218 MB Episode 6 file; new 510 MB MP4 passes `ffprobe` and is 1436 seconds long. Episodes 7-10 remain pending. |
-| Attack on Titan / Season 3 Part 2 | ani-cli (`miruro`) | 7-10 | 2026-12-21 | ✅ Verified working | 5.2.4 | Resumed episodes 7-10 successfully on attempt 1. All 10 MP4s pass `ffprobe`; no `.part`, `.ytdl`, or `.vtt` artifacts remain. |
+| Attack on Titan / Season 3 Part 2 | ani-cli (`miruro`) | 6 | 2026-12-21 | ⚠️ File integrity verified; dub not verified | 5.2.4 | `ffprobe` confirmed MP4 integrity/duration, not spoken language. User later reported English-subbed audio; file removed. Download log: `logs/download_20261221_110426.log`. |
+| Attack on Titan / Season 3 Part 2 | ani-cli (`miruro`) | 7-10 | 2026-12-21 | ⚠️ Files removed after language report | 5.2.4 | Original run used `--dub`; `ffprobe` language tags were `und` and could not verify audio language. User reported English-subbed audio; files removed. Download log: `logs/download_20261221_114019.log`. |
+| Attack on Titan / Season 3 Part 2 | Local audit / user report | 6-10 | 2026-12-21 | ⚠️ Removed; dub replacement pending | Not applicable | Removed the five reported English-subbed files. The folder now contains Episodes 1-5 only. A replacement needs to come from a lawful source; no replacement was downloaded. |
 
 ### Known Issues / To Fix
 
-- No unresolved download issues for Attack on Titan / Season 3 Part 2.
+- Episodes 6-10 were reported as English-subbed despite the logged `--dub` flag and have been removed. The stream language metadata was `und`, so it did not confirm the audio language. Obtain replacements only from a lawful source; no replacement is queued or downloaded.
 
 ## In Progress / Active Jobs
 
@@ -62,7 +63,7 @@ No active download jobs.
 | Season 1 | `1 Attack on Titan` | **1** | 1-25 | Completed |
 | Season 2 | `3 Attack on Titan Season 2` | **3** | 1-12 | Completed |
 | Season 3 Part 1 | `4 Attack on Titan Season 3` | **4** | 1-12 | Completed |
-| Season 3 Part 2 | `5 Attack on Titan Season 3 Part 2` | **5** | 1-10 | Completed |
+| Season 3 Part 2 | `5 Attack on Titan Season 3 Part 2` | **5** | 1-10 | Partially secured (1-5); 6-10 need lawful replacement |
 | Final Season Part 1 | `6 Attack on Titan: Final Season, Part 1` | **6** | 1-16 | Pending |
 | Final Season Part 2 | `7 Attack on Titan: Final Season, Part 2` | **7** | 1-12 | Pending |
 | Final Season Part 3 | `8 Attack on Titan: The Final Season Part 3` | **8** | 1-2 (or 1-7) | Pending |
@@ -89,6 +90,7 @@ No active download jobs.
 - **2026-12-21**: Added **Donghua** to the project’s anime bucket categories. Donghua downloads belong under `library/Donghua/<Title>/<Season>/`; Japanese animation remains under `library/Anime/<Title>/<Season>/`.
 - **2026-12-21**: Replaced the invalid Attack on Titan Season 3 Part 2 Episode 6 file. The new 510 MB MP4 passed `ffprobe`; Episodes 1-6 are secured and Episodes 7-10 remain pending. Download log: `logs/download_20261221_110426.log`.
 - **2026-12-21**: Completed Attack on Titan Season 3 Part 2 Episodes 7-10 using `-S 5` in one attempt. All 10 MP4s pass `ffprobe`, and the inventory is now complete. Download log: `logs/download_20261221_114019.log`.
+- **2026-12-21**: User reported Season 3 Part 2 Episodes 6-10 were English-subbed rather than dubbed. Although the download logs show `--dub`, `ffprobe` reports undefined language tags and cannot verify spoken language. Removed Episodes 6-10 at the user's request; Episodes 1-5 remain. Dub replacement is pending a lawful source.
 
 ---
 
