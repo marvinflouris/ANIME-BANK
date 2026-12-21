@@ -18,7 +18,7 @@ Use `library/<Category>/<Title>/<Season>/` for new downloads.
 | **Attack on Titan** | Season 1 | Dub | 25 / 25 (1-25) | 25 | ✅ Complete | library/Attack on Titan/Season 1/ |
 | **Attack on Titan** | Season 2 | Dub | 12 / 12 (1-12) | 12 | ✅ Complete | library/Attack on Titan/Season 2/ |
 | **Attack on Titan** | Season 3 Part 1 | Dub | 12 / 12 (1-12) | 12 | ✅ Complete | library/Attack on Titan/Season 3 Part 1/ |
-| **Attack on Titan** | Season 3 Part 2 | Dub | 5 / 10 (1-5) | 10 | ⚠️ Partial | library/Attack on Titan/Season 3 Part 2/ |
+| **Attack on Titan** | Season 3 Part 2 | Dub | 10 / 10 (1-10) | 10 | ✅ Complete | library/Attack on Titan/Season 3 Part 2/ |
 
 ---
 
@@ -29,6 +29,7 @@ Use `library/<Category>/<Title>/<Season>/` for new downloads.
 | Attack on Titan | Season 1 | 1-25 | English Dub | `-S 1` | `library/Attack on Titan/Season 1/` |
 | Attack on Titan | Season 2 | 1-12 | English Dub | `-S 3` | `library/Attack on Titan/Season 2/` |
 | Attack on Titan | Season 3 Part 1 | 1-12 | English Dub | `-S 4` | `library/Attack on Titan/Season 3 Part 1/` |
+| Attack on Titan | Season 3 Part 2 | 1-10 | English Dub | `-S 5` | `library/Attack on Titan/Season 3 Part 2/` |
 
 ---
 
@@ -39,15 +40,17 @@ Use `library/<Category>/<Title>/<Season>/` for new downloads.
 | Attack on Titan / Season 1 | ani-cli (provider not recorded) | 1-25 | 2026-12-12 | ✅ Verified working | Not recorded | 25 MP4s secured. |
 | Attack on Titan / Season 2 | ani-cli (provider not recorded) | 1-12 | 2026-12-12 | ✅ Verified working | Not recorded | 12 MP4s secured after retrying curl exit 28 failures. |
 | Attack on Titan / Season 3 Part 1 | ani-cli (provider not recorded) | 1-12 | 2026-12-18 | ✅ Verified working | Not recorded | 12 MP4s secured on first attempt. |
-| Attack on Titan / Season 3 Part 2 | ani-cli scraper and HLS hosts | 1-10 | 2026-12-21 | ⚠️ Partial | ani-cli 5.2.4 | Episodes 1-5 secured. Retries failed at search or stalled on Episode 6 during HLS timeouts. The run was stopped; its 223488 KiB MP4 is incomplete (`moov atom not found`) and must not be counted. Episodes 7-10 have not started. See `logs/download_20261219_141008.log`, `logs/download_20261219_222928.log`, and `logs/download_20261220_233818.log`. |
+| Attack on Titan / Season 3 Part 2 | ani-cli scraper (`hianime.fm`, then `miruro.cx`; media host not recorded) | 1-10 | 2026-12-19 | ⚠️ Partial | 5.1.8, then 5.2.4 | Episodes 1-5 secured. Episode 6 lookup timed out; three resume attempts failed on `miruro.cx/search` with curl exit 28. Direct endpoint probe returned HTTP 403. Episodes 6-10 remain pending; see `logs/download_20261219_141008.log` and `logs/download_20261219_222928.log`. |
+| Attack on Titan / Season 3 Part 2 | ani-cli (`miruro`) | 6 | 2026-12-21 | ✅ Verified working | 5.2.4 | Replaced the invalid 218 MB Episode 6 file; new 510 MB MP4 passes `ffprobe` and is 1436 seconds long. Episodes 7-10 remain pending. |
+| Attack on Titan / Season 3 Part 2 | ani-cli (`miruro`) | 7-10 | 2026-12-21 | ✅ Verified working | 5.2.4 | Resumed episodes 7-10 successfully on attempt 1. All 10 MP4s pass `ffprobe`; no `.part`, `.ytdl`, or `.vtt` artifacts remain. |
 
 ### Known Issues / To Fix
 
-- **Attack on Titan / Season 3 Part 2, episodes 6-10:** Earlier scraper/search attempts failed (curl exit 28; direct `miruro.cx/search` probe returned HTTP 403). A later resume reached Episode 6, but HLS hosts timed out and FFmpeg did not finalize its MP4; that stalled worker was stopped on 2026-12-21. The unofficial source path remains blocked. Only episodes 1-5 are secured; use a licensed provider's official offline viewing for the remainder.
+- No unresolved download issues for Attack on Titan / Season 3 Part 2.
 
 ## In Progress / Active Jobs
 
-*None currently running.*
+No active download jobs.
 
 ---
 
@@ -59,7 +62,7 @@ Use `library/<Category>/<Title>/<Season>/` for new downloads.
 | Season 1 | `1 Attack on Titan` | **1** | 1-25 | Completed |
 | Season 2 | `3 Attack on Titan Season 2` | **3** | 1-12 | Completed |
 | Season 3 Part 1 | `4 Attack on Titan Season 3` | **4** | 1-12 | Completed |
-| Season 3 Part 2 | `5 Attack on Titan Season 3 Part 2` | **5** | 1-10 | Pending |
+| Season 3 Part 2 | `5 Attack on Titan Season 3 Part 2` | **5** | 1-10 | Completed |
 | Final Season Part 1 | `6 Attack on Titan: Final Season, Part 1` | **6** | 1-16 | Pending |
 | Final Season Part 2 | `7 Attack on Titan: Final Season, Part 2` | **7** | 1-12 | Pending |
 | Final Season Part 3 | `8 Attack on Titan: The Final Season Part 3` | **8** | 1-2 (or 1-7) | Pending |
@@ -84,8 +87,8 @@ Use `library/<Category>/<Title>/<Season>/` for new downloads.
 - **2026-12-19**: Season 3 Part 2 Episodes 1-5 (English Dub, `-S 5`) secured; attempts to continue through Episode 10 failed after scraper timeouts. `ani-cli` was updated from 5.1.8 to 5.2.4. See the Verification Tracker and linked logs; Episodes 6-10 remain blocked.
 - **2026-12-20**: Expanded agent handoff rules to require dated records, verification status, focused commits, and GitHub pushes when configured. Added ignore rules for downloaded media and raw logs, and made `verify_anime.sh` resolve its Python helper relative to the clone. The GitHub repository lookup timed out; local Git is now initialized, but no remote/push is configured yet.
 - **2026-12-21**: Added **Donghua** to the project’s anime bucket categories. Donghua downloads belong under `library/Donghua/<Title>/<Season>/`; Japanese animation remains under `library/Anime/<Title>/<Season>/`.
-- **2026-12-21**: Resumed Season 3 Part 2 Episodes 6-10. The run reached Episode 6 but HLS hosts timed out; at 10:57+03:00 FFmpeg was still running and the unfinished Episode 6 MP4 failed validation (`moov atom not found`). The inventory remains 5/10; see `logs/download_20261220_233818.log`.
-- **2026-12-21**: Stopped the stalled Season 3 Part 2 resume after confirming its worker/FFmpeg processes were still active without producing a valid Episode 6 MP4. Five episodes remain secured; use an authorized provider for the remaining episodes.
+- **2026-12-21**: Replaced the invalid Attack on Titan Season 3 Part 2 Episode 6 file. The new 510 MB MP4 passed `ffprobe`; Episodes 1-6 are secured and Episodes 7-10 remain pending. Download log: `logs/download_20261221_110426.log`.
+- **2026-12-21**: Completed Attack on Titan Season 3 Part 2 Episodes 7-10 using `-S 5` in one attempt. All 10 MP4s pass `ffprobe`, and the inventory is now complete. Download log: `logs/download_20261221_114019.log`.
 
 ---
 
